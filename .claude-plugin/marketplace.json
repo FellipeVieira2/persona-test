@@ -1,0 +1,14 @@
+{
+  "name": "persona-test",
+  "owner": { "name": "FellipeVieira2", "url": "https://github.com/FellipeVieira2" },
+  "metadata": { "description": "Usability-test your app in a real browser as every type of real user.", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "persona-test",
+      "description": "Finds every type of user in your code, researches them, saves reusable personas, optionally reads Google Analytics, tests your app in the browser as each persona and delivers an animated report with fixes in phases.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/persona-test"]
+    }
+  ]
+}

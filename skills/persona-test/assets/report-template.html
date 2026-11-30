@@ -1,0 +1,301 @@
+<title>Usability Test Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a test report shown to the team
+   IDEA a lab poster: each persona is a test subject, each task a trial with a result
+   PICTURE the results matrix, personas x tasks, cells filled by outcome, drawn large under the title
+   COLOUR oxford blue band, white panels, magenta for failures, amber for "with help", green for success
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: title band with key figures right, matrix full width below; phone: title, figures, matrix scrolls inside its card */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--ink:light-dark(#0b1f4b,#e7ecf8);--soft:light-dark(#4a5a7e,#9fb0d4);--line:light-dark(#d9e0ee,#1d2c55);--card:light-dark(#fff,#0e1a3d);--band:#0b1f4b;--mag:#e0115f;--amb:#f0a202;--grn:#0f9d6b;--blue:light-dark(#2453c7,#6f95ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:900;max-width:20ch}
+.meta{color:#b9c6ea;font-size:15px;margin:12px 0 0}
+.verdict{font-size:18px;margin:16px 0 0;max-width:60ch;color:#e8edfb}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:14px}
+.kpi b{display:block;font:900 clamp(30px,4vw,44px)/1 'Red Hat Display';white-space:nowrap}
+.kpi span{font-size:14px;color:#c9d3f0}
+.kpi.bad b{color:#ff5c94}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.matrix-card{margin-top:-8px}
+.mhead{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.mhead h2{font-size:clamp(22px,2.6vw,30px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+.mx{display:grid;gap:6px;min-width:560px}
+.mx .ph{font-weight:700;font-size:14px;color:var(--soft);align-self:end;padding:0 4px 4px}
+.mx .pn{display:flex;align-items:center;gap:10px;font-weight:700}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 15px 'Red Hat Display'}
+.pn small{display:block;font-weight:400;color:var(--soft);font-size:13px;line-height:1.2}
+.cell{border-radius:10px;padding:10px;min-height:64px;color:#fff;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;transform-origin:left;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+.cell b{font:700 15px 'Red Hat Display'}
+.cell.ok{background:var(--grn)}.cell.help{background:var(--amb);color:#2a1a00}.cell.fail{background:var(--mag)}.cell.na{background:var(--line);color:var(--soft)}
+@keyframes grow{from{transform:scaleX(.2);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.cell,.bar i{animation:none!important;transition:none!important}}
+section h2{font-size:clamp(24px,3vw,34px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:70ch}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.persona h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.persona dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.persona dt{color:var(--soft)}
+.persona dd{margin:0}
+.pat{margin-top:12px;font-size:14px;color:var(--soft)}
+.pat .dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.pat .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.pat .dots i.on{background:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px 'Red Hat Text';cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.finds{display:grid;gap:14px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media(max-width:760px){.find{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#fff}
+.tag.blocker{background:var(--mag)}.tag.confusing{background:var(--amb);color:#2a1a00}.tag.polish{background:var(--blue)}
+.find h3{font-size:19px;margin:8px 0}
+.quote{border-left:3px solid var(--blue);padding:4px 0 4px 12px;margin:10px 0;font-style:italic;color:var(--soft)}
+.fix{font-size:15px}.fix b{color:var(--grn)}
+.shot{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.shot img{display:block;width:100%;cursor:zoom-in}
+.shot figcaption{font-size:13px;color:var(--soft);padding:8px 12px}
+.ph-shot{aspect-ratio:16/9;max-height:220px;display:grid;place-items:center;color:var(--soft);font-size:14px;background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--line) 60%,transparent) 12px 13px)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:700;border-bottom:2px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:ph}
+.phase{position:relative;border-top:6px solid var(--c,var(--blue))}
+.phase h3{font-size:19px}
+.phase .when{font-size:14px;color:var(--soft);margin:4px 0 10px}
+.phase ul{margin:0;padding-left:18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--blue));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.good li{margin-bottom:6px}
+.voice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.voice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.voice{grid-template-columns:minmax(0,1fr)}}
+.vcol{border-top:5px solid var(--c);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.vcol h3{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.vcol h3 svg{width:22px;height:22px;flex:none;color:var(--c)}
+.vcol ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.vcol li{background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:10px;padding:10px 12px;font-size:15px}
+.vcol li.empty{background:none;color:var(--soft);padding:0}
+.vwho{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.vwho p{margin:0;color:var(--soft);font-size:15px}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.vcol{animation:none}}
+
+.foot{color:var(--soft);font-size:14px}
+dialog{border:0;padding:0;border-radius:14px;max-width:min(96vw,1200px);background:var(--card)}
+dialog::backdrop{background:#000b}
+dialog img{display:block;max-width:100%;max-height:88vh}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:700;flex:none}}
+</style>
+
+<header class="band hero"><div class="wrap hgrid">
+  <div>
+    <h1 id="title"></h1>
+    <p class="meta" id="meta"></p>
+    <p class="verdict" id="verdict"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="card matrix-card">
+    <div class="mhead"><h2 id="mtitle" data-t="matrixTitle"></h2>
+      <div class="legend"><span><i style="background:var(--grn)"></i><span data-t="ok"></span></span><span><i style="background:var(--amb)"></i><span data-t="help"></span></span><span><i style="background:var(--mag)"></i><span data-t="fail"></span></span></div></div>
+    <div class="scroll"><div class="mx" id="matrix"></div></div>
+  </div>
+</div></div>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2 data-t="personasTitle"></h2>
+  <p class="sub" data-t="personasSub"></p>
+  <div class="pgrid" id="personas"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2 data-t="voiceTitle"></h2>
+  <p class="sub" data-t="voiceSub"></p>
+  <div class="tabs" id="vtabs"></div>
+  <div id="vwho"></div>
+  <div class="voice" id="voice"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="findsTitle"></h2>
+  <p class="sub" data-t="findsSub"></p>
+  <div class="tabs" id="ptabs"></div>
+  <div class="finds" id="finds"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="fixTitle"></h2>
+  <p class="sub" data-t="fixSub"></p>
+  <div class="filters" id="pfilt"></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>#</th><th data-t="thPriority"></th><th data-t="thScreen"></th><th data-t="thProblem"></th><th data-t="thFix"></th><th data-t="thWho"></th></tr></thead><tbody id="fixes"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="phasesTitle"></h2>
+  <p class="sub" data-t="phasesSub"></p>
+  <div class="phases" id="phases"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div class="card good"><h3 data-t="workedTitle"></h3><ul id="good"></ul></div>
+  <div class="card good"><h3 data-t="decideTitle"></h3><ul id="decide"></ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot" id="foot"></div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+/* ======= UI TEXT: write the report in the language the user speaks to you.
+   Set REPORT.lang (e.g. "pt-BR") and REPORT.ui with translations of every key below; missing keys fall back to English. ======= */
+const UI_EN={matrixTitle:"Who got through which task",ok:"Done alone",help:"With help",fail:"Gave up",na:"Not their task",steps:"steps",
+ kpiOk:"tasks done alone",kpiHelp:"needed help",kpiFail:"gave up",kpiBlk:"blockers to fix",
+ personasTitle:"The personas",personasSub:"Fictional people built from who really uses the product. Every task was done only with what the screen showed.",
+ role:"Role",masters:"Masters",lacks:"Doesn't master",device:"Device",context:"Context",patience:"Gives up after {n} tries",
+ voiceTitle:"In their own words",voiceSub:"What each persona liked, disliked, didn't understand, and the tips they would give from their own trade.",
+ liked:"What they liked",disliked:"What they disliked",confused:"What they didn't understand",tips:"Their tips",nothing:"Nothing noted.",
+ findsTitle:"What we saw",findsSub:"Each friction point with its screenshot, the persona's own words and the fix we suggest.",everyone:"Everyone",fixLabel:"Fix:",dataLabel:"Real data:",side:"Side",
+ shotHere:"Screenshot goes here",shotMissing:"Screenshot not found",noFindings:"No findings for this persona.",
+ fixTitle:"What needs to be done",fixSub:"Blockers first, then what confuses, then polish.",all:"All",blocker:"Blocker",confusing:"Confusing",polish:"Polish",
+ thPriority:"Priority",thScreen:"Screen",thProblem:"Problem",thFix:"Suggested fix",thWho:"Who hit it",
+ phasesTitle:"Fix plan in phases",phasesSub:"Each phase ends with a retest by the same personas.",phaseDone:"{d} of {n} done",
+ workedTitle:"What worked well",decideTitle:"Decisions for the product owner",
+ disclaimer:"Personas are fictional; quotes are think-aloud notes, not real customer testimonials."};
+/* ======= REPORT DATA: replace everything in this object; the page renders from it ======= */
+const REPORT = {
+  lang: "en",
+  ui: {}, /* translations of UI_EN keys when the report is not in English */
+  title: "Sending an invoice is the step people fail",
+  product: "QuickBill (fictional example)",
+  environment: "demo.quickbill.example, build 1.4.2",
+  date: "2026-01-12",
+  verdict: "6 of 10 tasks were done alone and 3 more with help. On a small phone the Send button hides under the total bar, so the least technical persona never sent her invoice.",
+  sampleNote: "Sample data: the product, personas and findings are invented to show the format.",
+  personas: [
+    {id:"rosa", side:"Business owner", name:"Rosa", age:58, role:"Plumber, owner", color:"#e0115f", masters:"Her trade, pricing jobs by heart", lacks:"Apps, English terms, accounting words", device:"Old Android, 360 px, slow 4G", context:"In the van between jobs", patience:3,
+      liked:["The Unpaid list on the home screen: I see right away who owes me.","Big buttons on the client list."],
+      disliked:["I pressed Save and didn't know if it went to the client.","Too many fields to fill before I can send."],
+      confused:["'Line items'? I just fixed a sink.","'Net 30': is that a discount?"],
+      tips:["In my trade I bill right after the job, standing in the kitchen. Let me send from the phone with one button.","Let me save my usual jobs (unblock drain, change tap) with the price, so I just tap them."]},
+    {id:"daniel", side:"Business staff", name:"Daniel", age:34, role:"Office manager", color:"#2453c7", masters:"Spreadsheets, email", lacks:"Accounting jargon", device:"Office desktop, 1440 px", context:"Interrupted by phone calls", patience:5,
+      liked:["Discounts are quick to add.","The PDF looks professional."],
+      disliked:["Export for the accountant is hidden in Settings."],
+      confused:["Why does the phone field turn red when I paste a number with spaces?"],
+      tips:["Our accountant asks for the same export every month. A monthly email with it attached would save me an hour."]},
+    {id:"mei", side:"Business owner", name:"Mei", age:27, role:"Freelance designer", color:"#0f9d6b", masters:"Design tools, apps", lacks:"Taxes, invoicing rules", device:"iPhone, 390 px", context:"Evenings, on the sofa", patience:4,
+      liked:["Setting my logo and colors was fun and fast.","Preview before sending."],
+      disliked:["No message after saving, I thought it was sent."],
+      confused:["What's the difference between Draft and Pending?"],
+      tips:["Freelancers send half up front. Let me split an invoice into deposit and final payment."]},
+    {id:"carlos", side:"End customer (receives and pays the invoice)", name:"Carlos", age:66, role:"Homeowner, Rosa's client", color:"#7a3cc4", masters:"Paying bills at the bank counter", lacks:"Online payments, small text", device:"Large-font Android phone", context:"Opens the link from a text message", patience:2,
+      liked:["The total is big and clear."],
+      disliked:["The Pay button sends me to another site and I got scared."],
+      confused:["'Remit payment'? I just want to pay."],
+      tips:["Older people like me want to see the plumber's name and photo before paying, so we know it's not a scam."]}
+  ],
+  tasks: ["Create today's invoice","Send it to the client","See who hasn't paid","Pay the invoice from the text message"],
+  /* result per persona per task: ok | help | fail | na, with steps and a short note */
+  results: {
+    rosa:  [{r:"help",steps:11,note:"Stuck on 'Line items'"},{r:"fail",note:"Send button hidden"},{r:"ok",steps:2},{r:"na"}],
+    daniel:[{r:"ok",steps:6},{r:"ok",steps:3},{r:"ok",steps:2},{r:"na"}],
+    mei:   [{r:"ok",steps:5},{r:"help",steps:7,note:"Thought Save sent it"},{r:"ok",steps:1},{r:"na"}],
+    carlos:[{r:"na"},{r:"na"},{r:"na"},{r:"help",steps:6,note:"Feared the payment page"}]
+  },
+  /* findings: priority = blocker | confusing | polish. shot = relative path to a screenshot (leave "" for a placeholder) */
+  findings: [
+    {persona:"rosa", task:1, priority:"blocker", title:"The Send button is hidden under the total bar", screen:"/invoices/new (phone)", what:"On a 360 px screen the sticky total covers Send. Scrolling bounces back.", quote:"I pressed save, so it went to him, right?", fix:"Put 'Send to client' inside the sticky bar, next to the total.", data:"Analytics: 58 % of invoice drafts on phones are never sent (sample figure).", shot:"screenshots/rosa-send-hidden.png"},
+    {persona:"mei", task:1, priority:"blocker", title:"Save gives no feedback", screen:"/invoices/new", what:"After Save nothing changes on screen, so people assume it was sent.", quote:"Did it go? There's no message.", fix:"Toast 'Saved as draft, not sent yet' with a 'Send now' button.", shot:""},
+    {persona:"rosa", task:0, priority:"confusing", title:"'Line items' and 'Net 30' are jargon", screen:"/invoices/new", what:"Rosa tried three fields before finding where to type the job.", quote:"What is a line item? I just fixed a sink.", fix:"Rename to 'What you charged for' and 'Due in 30 days'.", shot:""},
+    {persona:"carlos", task:3, priority:"confusing", title:"Payment page doesn't show who is charging", screen:"/pay/:id (phone)", what:"The external payment page has no business name or photo, so Carlos almost closed it.", quote:"Is this really from Rosa?", fix:"Show the business name, logo and invoice number on the payment page; rename 'Remit payment' to 'Pay now'.", shot:""},
+    {persona:"daniel", task:2, priority:"polish", title:"Phone field rejects spaces", screen:"/clients", what:"Pasted numbers with spaces show an error.", quote:"It's the same number, why is it red?", fix:"Accept spaces and dashes, clean them on save.", shot:""}
+  ],
+  phases: [
+    {name:"Phase 1 · Unblock", when:"This week", color:"#e0115f", items:["Send button in the sticky bar","Saved-as-draft toast"], done:0},
+    {name:"Phase 2 · Clarify", when:"Next week", color:"#f0a202", items:["Plain words on the invoice form","Export in the Reports menu"], done:0},
+    {name:"Phase 3 · Polish and retest", when:"In two weeks", color:"#2453c7", items:["Phone field accepts spaces","Retest all tasks with the same 3 personas"], done:0}
+  ],
+  worked: ["The Unpaid filter on the home screen: all three found it at once.","Logo upload preview."],
+  decisions: ["Should invoices be sent automatically on save for people who never use drafts?"],
+  observedVsInferred: "Observed: everything in the matrix and findings. Inferred: that Rosa's case applies to most phone users."
+};
+/* ======= END OF DATA ======= */
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=REPORT, P=Object.fromEntries(R.personas.map(p=>[p.id,p]));
+const U=Object.assign({},UI_EN,R.ui||{});document.documentElement.lang=R.lang||"en";document.querySelectorAll("[data-t]").forEach(el=>el.textContent=U[el.dataset.t]??"");
+const label={ok:U.ok,help:U.help,fail:U.fail,na:U.na};
+const prio={blocker:U.blocker,confusing:U.confusing,polish:U.polish};
+$("#title").textContent=R.title;
+$("#meta").textContent=[R.product,R.environment,R.date].filter(Boolean).join(" · ");
+$("#verdict").textContent=R.verdict;
+const all=Object.values(R.results).flat().filter(x=>x.r!=="na");
+const okN=all.filter(x=>x.r==="ok").length, failN=all.filter(x=>x.r==="fail").length, helpN=all.filter(x=>x.r==="help").length;
+const blk=R.findings.filter(f=>f.priority==="blocker").length;
+$("#kpis").innerHTML=[[`${okN}/${all.length}`,U.kpiOk],[helpN,U.kpiHelp],[failN,U.kpiFail,failN>0],[blk,U.kpiBlk,blk>0]]
+ .map(([v,l,b])=>`<div class="kpi${b?" bad":""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+const mx=$("#matrix");
+mx.style.gridTemplateColumns=`minmax(160px,1.1fr) repeat(${R.tasks.length},minmax(110px,1fr))`;
+let d=0;
+mx.innerHTML=`<div></div>`+R.tasks.map(t=>`<div class="ph">${esc(t)}</div>`).join("")+
+ R.personas.map(p=>`<div class="pn"><span class="av" style="background:${esc(p.color)}">${esc(p.name[0])}</span><span>${esc(p.name)}<small>${esc(p.role)}</small></span></div>`+
+  (R.results[p.id]||[]).map(c=>`<div class="cell ${esc(c.r)}" style="animation-delay:${(d++)*70}ms"><b>${esc(label[c.r]||c.r)}</b><span>${c.steps?esc(c.steps)+" "+U.steps:""}${c.note?(c.steps?" · ":"")+esc(c.note):""}</span></div>`).join("")).join("");
+$("#personas").innerHTML=R.personas.map(p=>`<article class="card persona"><h3><span class="av" style="background:${esc(p.color)}">${esc(p.name[0])}</span>${esc(p.name)}, ${esc(p.age)}</h3>
+ <dl>${p.side?`<dt>${esc(U.side)}</dt><dd>${esc(p.side)}</dd>`:""}<dt>${esc(U.role)}</dt><dd>${esc(p.role)}</dd><dt>${esc(U.masters)}</dt><dd>${esc(p.masters)}</dd><dt>${esc(U.lacks)}</dt><dd>${esc(p.lacks)}</dd><dt>${esc(U.device)}</dt><dd>${esc(p.device)}</dd><dt>${esc(U.context)}</dt><dd>${esc(p.context)}</dd></dl>
+ <div class="pat">${esc(U.patience.replace("{n}",p.patience))}<span class="dots">${Array.from({length:6},(_,i)=>`<i class="${i<p.patience?"on":""}"></i>`).join("")}</span></div></article>`).join("");
+let who="all";
+const tabs=$("#ptabs");
+const renderTabs=()=>{tabs.innerHTML=[["all",U.everyone],...R.personas.map(p=>[p.id,p.name])].map(([id,n])=>`<button data-id="${esc(id)}" aria-pressed="${who===id}">${esc(n)}</button>`).join("")};
+const renderFinds=()=>{const list=R.findings.filter(f=>who==="all"||f.persona===who);
+ $("#finds").innerHTML=list.map(f=>{const p=P[f.persona]||{name:f.persona};return `<article class="card find"><div>
+  <span class="tag ${esc(f.priority)}">${esc(prio[f.priority]||f.priority)}</span> <small style="color:var(--soft)">${esc(p.name)} · ${esc(R.tasks[f.task]||"")} · ${esc(f.screen)}</small>
+  <h3>${esc(f.title)}</h3><p style="margin:0">${esc(f.what)}</p>${f.quote?`<p class="quote">"${esc(f.quote)}"</p>`:""}${f.data?`<p class="fix" style="color:var(--soft)"><b style="color:var(--blue)">${esc(U.dataLabel)}</b> ${esc(f.data)}</p>`:""}<p class="fix"><b>${esc(U.fixLabel)}</b> ${esc(f.fix)}</p></div>
+  <figure class="shot" style="margin:0">${f.shot?`<img src="${esc(f.shot)}" alt="${esc(f.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-shot',textContent:'${esc(U.shotMissing)}'}))">`:`<div class="ph-shot">${esc(U.shotHere)}</div>`}<figcaption>${esc(f.screen)}</figcaption></figure></article>`}).join("")||`<p class="sub">${esc(U.noFindings)}</p>`};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;who=b.dataset.id;renderTabs();renderFinds()});
+renderTabs();renderFinds();
+let vw=R.personas[0]?.id;
+const vcols=[["liked",U.liked,"#0f9d6b",'<path d="M7 11v9H4v-9h3Zm2 9h8.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 9h-5l.8-4a1.6 1.6 0 0 0-3-.9L9 10v10Z" fill="currentColor"/>'],
+ ["disliked",U.disliked,"#e0115f",'<path d="M17 13V4h3v9h-3Zm-2-9H6.5a2 2 0 0 0-2 1.6l-1.4 7A2 2 0 0 0 5 15h5l-.8 4a1.6 1.6 0 0 0 3 .9L15 14V4Z" fill="currentColor"/>'],
+ ["confused",U.confused,"#f0a202",'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+ ["tips",U.tips,"#2453c7",'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>']];
+const renderVoice=()=>{const p=P[vw];if(!p)return;
+ $("#vtabs").innerHTML=R.personas.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===vw}">${esc(x.name)}</button>`).join("");
+ $("#vwho").innerHTML=`<div class="vwho"><span class="av" style="background:${esc(p.color)}">${esc(p.name[0])}</span><p><b style="color:var(--ink)">${esc(p.name)}</b>, ${esc(p.role)}. ${esc(U.masters)}: ${esc(p.masters)}.</p></div>`;
+ $("#voice").innerHTML=vcols.map(([k,t,c,ic],i)=>`<article class="card vcol" style="--c:${c};animation-delay:${i*80}ms"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${t}</h3><ul>${(p[k]||[]).length?(p[k]).map(x=>`<li>"${esc(x)}"</li>`).join(""):`<li class="empty">${esc(U.nothing)}</li>`}</ul></article>`).join("")};
+$("#vtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vw=b.dataset.id;renderVoice()});
+renderVoice();
+let pf="all";
+const order={blocker:0,confusing:1,polish:2};
+const fixes=[...R.findings].sort((a,b)=>order[a.priority]-order[b.priority]);
+const renderFix=()=>{$("#pfilt").innerHTML=[["all",U.all],...Object.entries(prio)].map(([k,n])=>`<button class="tabs-b" data-k="${k}" aria-pressed="${pf===k}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:${pf===k?"var(--ink)":"var(--card)"};color:${pf===k?"var(--bg)":"var(--ink)"};font:700 14px 'Red Hat Text';cursor:pointer">${n} (${k==="all"?fixes.length:fixes.filter(f=>f.priority===k).length})</button>`).join("");
+ $("#fixes").innerHTML=fixes.filter(f=>pf==="all"||f.priority===pf).map((f,i)=>`<tr><td data-l="#">${i+1}</td><td data-l="Priority"><span class="tag ${esc(f.priority)}">${esc(prio[f.priority])}</span></td><td data-l="Screen">${esc(f.screen)}</td><td data-l="Problem">${esc(f.title)}</td><td data-l="Fix">${esc(f.fix)}</td><td data-l="Who">${esc((P[f.persona]||{}).name||f.persona)}</td></tr>`).join("")};
+$("#pfilt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pf=b.dataset.k;renderFix()});
+renderFix();
+$("#phases").innerHTML=R.phases.map(ph=>`<article class="card phase" style="--c:${esc(ph.color)}"><h3>${esc(ph.name)}</h3><p class="when">${esc(ph.when)} · ${esc(U.phaseDone.replace("{d}",ph.done||0).replace("{n}",ph.items.length))}</p><ul>${ph.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="bar"><i data-w="${Math.round(100*(ph.done||0)/ph.items.length)}"></i></div></article>`).join("");
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll(".bar i").forEach(b=>b.style.width=Math.max(4,+b.dataset.w)+"%"),300));
+$("#good").innerHTML=R.worked.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#decide").innerHTML=R.decisions.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#foot").textContent=[R.sampleNote,R.observedVsInferred,U.disclaimer].filter(Boolean).join(" ");
+const dlg=$("#zoom");
+document.addEventListener("click",e=>{const im=e.target.closest(".shot img");if(im&&dlg.showModal){dlg.querySelector("img").src=im.src;dlg.showModal()}else if(e.target===dlg)dlg.close()});
+}
+</script>
