@@ -1,6 +1,6 @@
 ---
 name: persona-test
-description: Use to usability-test any app in a real browser as its real users. Finds every type of user in the code (e.g. barbershop owner AND the client booking a haircut), researches them, saves reusable personas.md, optionally uses Google Analytics data, then reports where each persona gets stuck and what to fix.
+description: Use to usability-test any app in a real browser as its real users. Finds every type of user in the code, including your customer's customers (e.g. the shop owner AND the shopper buying on the shop's site), researches them, saves reusable personas.md, optionally uses Google Analytics data, then reports where each persona gets stuck and what to fix.
 ---
 
 # Persona Test
@@ -33,6 +33,10 @@ This is the **only** phase where you read the code. Look for every kind of perso
 
 Clues in the code: user roles and permissions (`role`, `isAdmin`, enums, RBAC policies), auth flows and signup types, route groups (`/admin`, `/dashboard`, `/app`, `/store/:slug`, `/book`, `/checkout`, `/driver`), separate apps or sub-domains, public pages vs logged-in areas, email/SMS/push templates (who receives what), onboarding steps, plan/pricing tiers, i18n strings, seed/demo data, and the README or landing page copy.
 
+**Never forget your customer's customer (B2B2C).** Many products are sold to a business but are also used by *that business's* customers: a digital menu or online store builder (the merchant pays; the shopper orders on the merchant's site), a booking system (the salon pays; the client books), a school platform (the school pays; parents and students use it), a white-label app, a payment link, a tracking page. These end customers never sign up for *your* product and often never appear as a "role" in the code, so look for them on purpose: public storefronts and sub-domains (`/:slug`, `<shop>.yourapp.com`), menus/catalogs, carts and checkouts, booking pages, payment links, order-tracking links, QR-code pages, customer accounts, and the emails/SMS/WhatsApp messages sent to them.
+
+The end customer is a **mandatory persona** and is tested **end to end** on their own device (usually a phone, opened from a link, a QR code or social media): find the business, browse and search, choose options (sizes, add-ons, quantities, weights), cart, address/delivery or pickup, checkout, payment (stop before real money unless it's a sandbox), confirmation, and tracking the order or booking. Then check the other side sees it: the business receives the order/booking correctly.
+
 List each user type with: what they come to do, which screens they use, how often, and on which device (mobile-first pages, kiosk/TV screens, desktop admin).
 
 ### 1b. Research each user type
@@ -50,7 +54,7 @@ Use `references/persona-template.md`. Write **at least one persona per user type
 - **Patience**: how many failed attempts before they give up or call support.
 - **Sources** that back the persona (research links, analytics figures).
 
-Make the personas differ on the axes that matter (tech skill, device, frequency of use). Each side should include its *least* comfortable realistic user.
+Make the personas differ on the axes that matter (tech skill, device, frequency of use). Each side should include its *least* comfortable realistic user. Before testing, check the list: if the product has any public page, link or message aimed at the business's own customers and no persona covers them, add one.
 
 ### 1d. Use analytics when available (optional, recommended)
 

@@ -7,6 +7,7 @@
 ## What it does
 
 1. **Finds every side of your product in the code.** A barbershop app isn't used only by the owner: the client booking a haircut is a user too. persona-test reads roles, routes, signup flows, emails and public pages to list **all** user types (owners, staff, end customers, admins...).
+   - **Your customer's customer is never forgotten.** If you sell a digital menu, online store or booking system to businesses, the person buying on *their* site is a mandatory persona, tested end to end on a phone: find the product, options, cart, checkout, payment, order tracking, and the business receiving it.
 2. **Researches those people** on the web (reviews of similar apps, forums, communities, public data) so the personas are grounded, not invented, with sources.
 3. **Saves a `personas.md` file in your project** and **reuses the same personas on every run**, so you can compare results release after release. Ask it to redo the personas whenever you want.
 4. **Uses your analytics (optional).** Connect Google Analytics 4 (or PostHog, Mixpanel, Amplitude, Hotjar, Clarity) and it pulls device mix, top pages, funnel drop-offs, rage clicks and site searches to choose what to test and to confirm findings with real data.

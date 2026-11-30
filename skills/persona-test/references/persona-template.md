@@ -12,7 +12,7 @@ _Last updated: <date> · Used by the persona-test skill. Reuse these personas on
 | User type | What they come to do | Main screens / routes | Frequency | Device |
 |---|---|---|---|---|
 | <e.g. Shop owner> | <manage schedule, see revenue> | </admin, /schedule> | <daily> | <desktop + phone> |
-| <e.g. Client> | <book a haircut> | </book/:shop> | <monthly> | <phone> |
+| <e.g. Client of the shop (end customer)> | <book a haircut> | </book/:shop> | <monthly> | <phone> |
 
 ## Usage data (optional)
 
@@ -48,6 +48,7 @@ _Source: <Google Analytics 4 / PostHog / ...>, <date range>_
 ## Tips
 
 - Cover every side of the product. If one side only touches a public page (e.g. a booking link), it still gets a persona.
+- B2B2C: your customer's customer (the shopper on the merchant's site, the client booking at the salon) is always a persona, tested end to end from discovery to payment and tracking.
 - Within each side, include the least comfortable realistic user.
 - Tasks are *outcomes* ("get paid for this job"), not UI instructions ("click Invoices > New").
 - Keep the same personas across releases so before/after comparisons are fair.
