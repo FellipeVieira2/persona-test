@@ -27,7 +27,18 @@ The personas live in a **`personas.md`** file in the project (default: repositor
 - **If `personas.md` exists:** read it and use those personas. Do not rewrite them. Only add a persona if the code now has a user type the file doesn't cover, and say so.
 - **If it doesn't exist, or the user asks to redo the personas:** build it with the steps below, save it, and tell the user it will be reused next time.
 
-### 1a. Find every side of the product in the code
+### 1a. Understand the product before looking for people
+
+Personas come from understanding the software, not from guessing. First build a **product map** from the code, README, landing page, docs and demo data:
+
+- **What the product is and who pays for it** (e.g. a management system for restaurants and shops, a booking app, a school platform).
+- **Business segments it supports**: look for segment/vertical/business-type settings, templates and seed data (restaurant, bar, salon, butcher, bakery, clinic...). Each supported segment can change vocabulary, units and flows, so each important segment gets its own business-side persona.
+- **Modules**: point of sale, table/floor management, kitchen display, delivery dispatch, online store, booking, inventory, finance, reports, fiscal/invoicing, marketing, integrations...
+- **Channels through which the end customer buys, books or interacts**: online store or menu site, QR code at the table, self-service kiosk or tablet, ordering in person at the counter or POS, with a waiter, by phone or messaging app, through marketplaces/delivery apps, pickup vs. delivery, subscription or recurring orders, order-status screens and tracking links.
+
+Then build a **channel × user matrix**: for every channel, who starts the action (end customer, waiter, cashier), who processes it (kitchen, stock, delivery driver), and who manages it (owner, manager). **Every channel where a customer can buy or book must be covered by at least one end-to-end scenario**, from the customer's first step to the business finishing the job (order printed/prepared/delivered, appointment done, payment closed). One end customer persona can cover several channels, but no channel is left untested.
+
+### 1b. Find every side of the product in the code
 
 This is the **only** phase where you read the code. Look for every kind of person who uses the product, **on all sides**, not just the paying customer. A barbershop app has at least the shop owner (and maybe barbers) *and* the client who books a haircut; a marketplace has sellers, buyers and admins; a school app has the school, teachers, parents and students.
 
@@ -39,11 +50,11 @@ The end customer is a **mandatory persona** and is tested **end to end** on thei
 
 List each user type with: what they come to do, which screens they use, how often, and on which device (mobile-first pages, kiosk/TV screens, desktop admin).
 
-### 1b. Research each user type
+### 1c. Research each user type
 
 Search the web (reviews of similar apps, forums, Reddit, communities, industry articles, public statistics) to ground each user type in reality: typical age range and tech comfort, the trade vocabulary they use, devices and connectivity, where and when they use apps like this, what they complain about in competitors. Cite sources in the file. Never invent statistics.
 
-### 1c. Write `personas.md`
+### 1d. Write `personas.md`
 
 Use `references/persona-template.md`. Write **at least one persona per user type** (2 to 6 in total). For each persona:
 
@@ -54,9 +65,9 @@ Use `references/persona-template.md`. Write **at least one persona per user type
 - **Patience**: how many failed attempts before they give up or call support.
 - **Sources** that back the persona (research links, analytics figures).
 
-Make the personas differ on the axes that matter (tech skill, device, frequency of use). Each side should include its *least* comfortable realistic user. Before testing, check the list: if the product has any public page, link or message aimed at the business's own customers and no persona covers them, add one.
+Make the personas differ on the axes that matter (tech skill, device, frequency of use). Each side should include its *least* comfortable realistic user. Before testing, check the list against the product map: every segment, every module someone works in, and every buying/booking channel must be covered by some persona and task. If anything is uncovered (e.g. no one orders at the table, no one runs the kitchen screen, the business's own customers are missing), add a persona or a task.
 
-### 1d. Use analytics when available (optional, recommended)
+### 1e. Use analytics when available (optional, recommended)
 
 If the product has analytics, real usage data makes the test far more accurate. Tell the user it can be connected if it isn't yet. Follow `references/analytics.md`. In short, from Google Analytics 4 (or PostHog, Mixpanel, Amplitude, Hotjar, Microsoft Clarity...), pull for the last 30-90 days:
 

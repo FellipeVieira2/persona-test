@@ -7,6 +7,21 @@ Save this file in the project (default: repository root). It is reused on every 
 
 _Last updated: <date> · Used by the persona-test skill. Reuse these personas on every run._
 
+## Product map
+
+- **What it is / who pays:** <...>
+- **Segments supported:** <restaurant, salon, butcher...>
+- **Modules:** <POS, tables, kitchen display, delivery, online store, booking, stock, finance...>
+
+### Channel × user matrix
+
+| Channel (how a customer buys/books) | Starts it | Processes it | Manages it | Covered by persona / task |
+|---|---|---|---|---|
+| <Online store / menu site> | <End customer> | <Kitchen, delivery driver> | <Owner> | <Ana, task 1-4> |
+| <QR code at the table> | <End customer> | <Waiter, kitchen> | <Manager> | <...> |
+| <Counter / POS> | <Cashier> | <Kitchen> | <Owner> | <...> |
+| <Phone / messaging app> | <Attendant> | <...> | <...> | <...> |
+
 ## Sides of the product (found in the code)
 
 | User type | What they come to do | Main screens / routes | Frequency | Device |

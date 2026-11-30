@@ -6,19 +6,20 @@
 
 ## What it does
 
-1. **Finds every side of your product in the code.** A barbershop app isn't used only by the owner: the client booking a haircut is a user too. persona-test reads roles, routes, signup flows, emails and public pages to list **all** user types (owners, staff, end customers, admins...).
+1. **Understands your product first.** It maps what the software does, the business segments it serves, its modules (POS, tables, kitchen, delivery, online store, booking...) and **every channel through which a customer can buy or book** (website, QR code at the table, counter, waiter, phone, marketplaces...). Every channel gets an end-to-end test, from the customer's first tap to the business finishing the order.
+2. **Finds every side of your product in the code.** A barbershop app isn't used only by the owner: the client booking a haircut is a user too. persona-test reads roles, routes, signup flows, emails and public pages to list **all** user types (owners, staff, end customers, admins...).
    - **Your customer's customer is never forgotten.** If you sell a digital menu, online store or booking system to businesses, the person buying on *their* site is a mandatory persona, tested end to end on a phone: find the product, options, cart, checkout, payment, order tracking, and the business receiving it.
-2. **Researches those people** on the web (reviews of similar apps, forums, communities, public data) so the personas are grounded, not invented, with sources.
-3. **Saves a `personas.md` file in your project** and **reuses the same personas on every run**, so you can compare results release after release. Ask it to redo the personas whenever you want.
-4. **Uses your analytics (optional).** Connect Google Analytics 4 (or PostHog, Mixpanel, Amplitude, Hotjar, Clarity) and it pulls device mix, top pages, funnel drop-offs, rage clicks and site searches to choose what to test and to confirm findings with real data.
-5. **Tests in a real browser as each persona**, at their screen size, using only what the screen shows (no peeking at the code), thinking aloud in their voice.
-6. **Delivers a polished, animated HTML report**, in the language you talk to Claude in:
+3. **Researches those people** on the web (reviews of similar apps, forums, communities, public data) so the personas are grounded, not invented, with sources.
+4. **Saves a `personas.md` file in your project** and **reuses the same personas on every run**, so you can compare results release after release. Ask it to redo the personas whenever you want.
+5. **Uses your analytics (optional).** Connect Google Analytics 4 (or PostHog, Mixpanel, Amplitude, Hotjar, Clarity) and it pulls device mix, top pages, funnel drop-offs, rage clicks and site searches to choose what to test and to confirm findings with real data.
+6. **Tests in a real browser as each persona**, at their screen size, using only what the screen shows (no peeking at the code), thinking aloud in their voice.
+7. **Delivers a polished, animated HTML report**, in the language you talk to Claude in:
    - the main finding and key numbers,
    - a results matrix: who completed which task (alone / with help / gave up),
    - **in their own words**: what each persona liked, disliked, didn't understand, and their tips from their own trade,
    - findings with screenshots, quotes and real-data notes,
    - prioritized fixes (Blocker > Confusing > Polish) and a **fix plan in phases**.
-7. **Fixes and retests (optional).** If you allow it, it fixes the clear issues, retests as the same personas and shows before/after. It always asks before deploying.
+8. **Fixes and retests (optional).** If you allow it, it fixes the clear issues, retests as the same personas and shows before/after. It always asks before deploying.
 
 👉 Open [`skills/persona-test/assets/report-template.html`](skills/persona-test/assets/report-template.html) in your browser to see a sample report.
 
