@@ -20,16 +20,26 @@ Write the personas, the think-aloud notes and the whole report **in the language
 - **Never delete data**, cancel real orders, send real emails/messages or make real payments. If a task requires it, stop at the confirmation screen and note it.
 - If you need credentials, ask for demo credentials; never guess or brute-force.
 
-## 1. Personas: discover once, reuse forever
+## 1. Product map and personas: build once, check every run
 
-The personas live in a **`personas.md`** file in the project (default: repository root; also look in `docs/` and `.claude/`). The same personas are used on every run so results are comparable over time.
+Two files live in the project (default: repository root; also look in `docs/` and `.claude/`) and are reused on every run:
 
-- **If `personas.md` exists:** read it and use those personas. Do not rewrite them. Only add a persona if the code now has a user type the file doesn't cover, and say so.
-- **If it doesn't exist, or the user asks to redo the personas:** build it with the steps below, save it, and tell the user it will be reused next time.
+- **`product-map.md`**: what the software is, the segments it serves, its modules, every buying/booking channel and the channel × user matrix. It is the source the personas are chosen from. Template: `references/product-map-template.md`.
+- **`personas.md`**: the personas built from that map. Template: `references/persona-template.md`.
+
+**Every run starts with a quick check (a few minutes, not a rebuild):**
+
+1. Read `product-map.md` and note its "last checked" date (and commit, if recorded).
+2. Look at what changed in the product since then: commit messages and changed files since that date (`git log --since`), new routes/pages, new segment or business-type options, new modules, new channels (a new app, a QR flow, a marketplace integration), new roles, new templates or demo stores, and anything the user mentions.
+3. If something changed, **update `product-map.md`** (add the new segment, module or channel, update the matrix) and add a line to its changelog. Example: the product started serving pizzerias, then added butcher shops; the butcher segment brings sale by weight and cuts, so it needs its own business persona and an end-customer task that buys by weight.
+4. **Reconcile `personas.md` with the map**: every segment, module and channel in the map must be covered by some persona and task. Add or adjust personas and tasks for what is new; never delete old ones silently (mark them retired with the reason). Log the change in `personas.md`'s changelog.
+5. If nothing changed, say so in one line and move on with the same personas.
+
+If the files don't exist, or the user asks to redo them, build them with the steps below and tell the user they will be checked and reused on every run.
 
 ### 1a. Understand the product before looking for people
 
-Personas come from understanding the software, not from guessing. First build a **product map** from the code, README, landing page, docs and demo data:
+Personas come from understanding the software, not from guessing. Build **`product-map.md`** from the code, README, landing page, docs and demo data:
 
 - **What the product is and who pays for it** (e.g. a management system for restaurants and shops, a booking app, a school platform).
 - **Business segments it supports**: look for segment/vertical/business-type settings, templates and seed data (restaurant, bar, salon, butcher, bakery, clinic...). Each supported segment can change vocabulary, units and flows, so each important segment gets its own business-side persona.
@@ -37,6 +47,8 @@ Personas come from understanding the software, not from guessing. First build a 
 - **Channels through which the end customer buys, books or interacts**: online store or menu site, QR code at the table, self-service kiosk or tablet, ordering in person at the counter or POS, with a waiter, by phone or messaging app, through marketplaces/delivery apps, pickup vs. delivery, subscription or recurring orders, order-status screens and tracking links.
 
 Then build a **channel × user matrix**: for every channel, who starts the action (end customer, waiter, cashier), who processes it (kitchen, stock, delivery driver), and who manages it (owner, manager). **Every channel where a customer can buy or book must be covered by at least one end-to-end scenario**, from the customer's first step to the business finishing the job (order printed/prepared/delivered, appointment done, payment closed). One end customer persona can cover several channels, but no channel is left untested.
+
+Save all of this in `product-map.md` with the date and commit it was checked at.
 
 ### 1b. Find every side of the product in the code
 

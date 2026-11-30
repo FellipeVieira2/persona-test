@@ -6,7 +6,7 @@
 
 ## What it does
 
-1. **Understands your product first.** It maps what the software does, the business segments it serves, its modules (POS, tables, kitchen, delivery, online store, booking...) and **every channel through which a customer can buy or book** (website, QR code at the table, counter, waiter, phone, marketplaces...). Every channel gets an end-to-end test, from the customer's first tap to the business finishing the order.
+1. **Understands your product first.** It maps what the software does, the business segments it serves, its modules (POS, tables, kitchen, delivery, online store, booking...) and **every channel through which a customer can buy or book** (website, QR code at the table, counter, waiter, phone, marketplaces...). Every channel gets an end-to-end test, from the customer's first tap to the business finishing the order. The map is saved as **`product-map.md`** and quickly re-checked on every run: when your product adds a new segment, module or channel (say you started with pizzerias and later added butcher shops), the skill updates the map and adds the personas and tasks it now needs.
 2. **Finds every side of your product in the code.** A barbershop app isn't used only by the owner: the client booking a haircut is a user too. persona-test reads roles, routes, signup flows, emails and public pages to list **all** user types (owners, staff, end customers, admins...).
    - **Your customer's customer is never forgotten.** If you sell a digital menu, online store or booking system to businesses, the person buying on *their* site is a mandatory persona, tested end to end on a phone: find the product, options, cart, checkout, payment, order tracking, and the business receiving it.
 3. **Researches those people** on the web (reviews of similar apps, forums, communities, public data) so the personas are grounded, not invented, with sources.
@@ -68,6 +68,7 @@ Works best with a browser tool (Claude in Chrome, Playwright or Claude's built-i
 ```
 skills/persona-test/
   SKILL.md                        # the workflow
+  references/product-map-template.md  # format of product-map.md
   references/persona-template.md  # format of personas.md
   references/analytics.md         # how to use GA4 & other analytics
   references/report-template.md   # Markdown version of the report
