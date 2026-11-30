@@ -112,7 +112,18 @@ Record the figures (with date range) in `personas.md` under "Usage data", and la
 
 ## 4. Report: a visual, animated page
 
-The deliverable is a **polished single-page HTML report**, not a wall of text. Start from `assets/report-template.html`:
+The deliverable is a **polished single-page HTML report**, not a wall of text, and it is a **living report**: there is one report per project, and **every test run updates that same page** (same file, same URL if it is published) instead of creating a new one.
+
+**On every run, update the existing report:**
+
+- Find it first (default `ux-report/index.html`, or the artifact/URL used last time; note its location in `personas.md`). Only create a new one from `assets/report-template.html` if none exists.
+- **Append** this run to `history` (date, build/commit, done alone, with help, gave up, blockers) and keep all previous entries: the page draws the progress across runs.
+- Replace the matrix, verdict and "in their own words" with this run's results.
+- Give every finding a `status`: `new` (first seen this run), `open` (still there), `fixed` (gone, keep it so the team sees the win), or `regressed` (was fixed, came back). For fixed items add `shotBefore` with the old screenshot so the page shows before and after side by side.
+- Update `done` in each phase of the fix plan.
+- Republish to the same place and tell the user what changed since the last run in two or three lines.
+
+Start from `assets/report-template.html` only for the first run:
 
 - Copy it next to the screenshots (e.g. `ux-report/index.html` with `ux-report/screenshots/`).
 - Replace **only the `REPORT` data object** at the top of the script (title, verdict, personas, tasks, results, findings, phases, what worked, decisions). The page renders everything from it: a headline finding with key figures, an animated **personas × tasks results matrix**, persona cards, findings with screenshots (filterable by persona, click to zoom), the prioritized fix table (filterable by priority), and the **fix plan in phases** with progress bars.

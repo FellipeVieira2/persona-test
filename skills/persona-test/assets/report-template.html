@@ -84,6 +84,18 @@ td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 .good li{margin-bottom:6px}
+.runs{display:grid;gap:10px}
+.run{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:12px;align-items:center}
+.run .rl{font-weight:700;font-size:15px;line-height:1.2}.run .rl small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.stackbar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--line)}
+.stackbar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.run .rb{font-size:14px;color:var(--soft);white-space:nowrap}
+.run.cur .rl{color:var(--blue)}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;border:1.5px solid currentColor;margin-left:6px}
+.st.new{color:var(--blue)}.st.open{color:var(--soft)}.st.fixed{color:var(--grn)}.st.regressed{color:var(--mag)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ba figcaption b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.stackbar i{transition:none}}
 .voice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:980px){.voice{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.voice{grid-template-columns:minmax(0,1fr)}}
@@ -121,6 +133,12 @@ dialog img{display:block;max-width:100%;max-height:88vh}
     <div class="scroll"><div class="mx" id="matrix"></div></div>
   </div>
 </div></div>
+
+<section class="band" style="padding-top:8px" id="histband"><div class="wrap">
+  <h2 data-t="histTitle"></h2>
+  <p class="sub" data-t="histSub"></p>
+  <div class="card"><div class="runs" id="runs"></div></div>
+</div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
   <h2 data-t="personasTitle"></h2>
@@ -178,6 +196,7 @@ const UI_EN={matrixTitle:"Who got through which task",ok:"Done alone",help:"With
  fixTitle:"What needs to be done",fixSub:"Blockers first, then what confuses, then polish.",all:"All",blocker:"Blocker",confusing:"Confusing",polish:"Polish",
  thPriority:"Priority",thScreen:"Screen",thProblem:"Problem",thFix:"Suggested fix",thWho:"Who hit it",
  phasesTitle:"Fix plan in phases",phasesSub:"Each phase ends with a retest by the same personas.",phaseDone:"{d} of {n} done",
+ histTitle:"Progress across test runs",histSub:"This page is updated on every run with the same personas. Each bar is one run.",runLabel:"Run",current:"this run",blockersN:"{n} blockers",st_new:"New",st_open:"Still open",st_fixed:"Fixed",st_regressed:"Came back",before:"Before",after:"After",
  workedTitle:"What worked well",decideTitle:"Decisions for the product owner",
  disclaimer:"Personas are fictional; quotes are think-aloud notes, not real customer testimonials."};
 /* ======= REPORT DATA: replace everything in this object; the page renders from it ======= */
@@ -222,11 +241,11 @@ const REPORT = {
   },
   /* findings: priority = blocker | confusing | polish. shot = relative path to a screenshot (leave "" for a placeholder) */
   findings: [
-    {persona:"rosa", task:1, priority:"blocker", title:"The Send button is hidden under the total bar", screen:"/invoices/new (phone)", what:"On a 360 px screen the sticky total covers Send. Scrolling bounces back.", quote:"I pressed save, so it went to him, right?", fix:"Put 'Send to client' inside the sticky bar, next to the total.", data:"Analytics: 58 % of invoice drafts on phones are never sent (sample figure).", shot:"screenshots/rosa-send-hidden.png"},
-    {persona:"mei", task:1, priority:"blocker", title:"Save gives no feedback", screen:"/invoices/new", what:"After Save nothing changes on screen, so people assume it was sent.", quote:"Did it go? There's no message.", fix:"Toast 'Saved as draft, not sent yet' with a 'Send now' button.", shot:""},
-    {persona:"rosa", task:0, priority:"confusing", title:"'Line items' and 'Net 30' are jargon", screen:"/invoices/new", what:"Rosa tried three fields before finding where to type the job.", quote:"What is a line item? I just fixed a sink.", fix:"Rename to 'What you charged for' and 'Due in 30 days'.", shot:""},
-    {persona:"carlos", task:3, priority:"confusing", title:"Payment page doesn't show who is charging", screen:"/pay/:id (phone)", what:"The external payment page has no business name or photo, so Carlos almost closed it.", quote:"Is this really from Rosa?", fix:"Show the business name, logo and invoice number on the payment page; rename 'Remit payment' to 'Pay now'.", shot:""},
-    {persona:"daniel", task:2, priority:"polish", title:"Phone field rejects spaces", screen:"/clients", what:"Pasted numbers with spaces show an error.", quote:"It's the same number, why is it red?", fix:"Accept spaces and dashes, clean them on save.", shot:""}
+    {persona:"rosa", task:1, priority:"blocker", status:"open", title:"The Send button is hidden under the total bar", screen:"/invoices/new (phone)", what:"On a 360 px screen the sticky total covers Send. Scrolling bounces back.", quote:"I pressed save, so it went to him, right?", fix:"Put 'Send to client' inside the sticky bar, next to the total.", data:"Analytics: 58 % of invoice drafts on phones are never sent (sample figure).", shot:"screenshots/rosa-send-hidden.png"},
+    {persona:"mei", task:1, priority:"blocker", status:"new", title:"Save gives no feedback", screen:"/invoices/new", what:"After Save nothing changes on screen, so people assume it was sent.", quote:"Did it go? There's no message.", fix:"Toast 'Saved as draft, not sent yet' with a 'Send now' button.", shot:""},
+    {persona:"rosa", task:0, priority:"confusing", status:"open", title:"'Line items' and 'Net 30' are jargon", screen:"/invoices/new", what:"Rosa tried three fields before finding where to type the job.", quote:"What is a line item? I just fixed a sink.", fix:"Rename to 'What you charged for' and 'Due in 30 days'.", shot:""},
+    {persona:"carlos", task:3, priority:"confusing", status:"new", title:"Payment page doesn't show who is charging", screen:"/pay/:id (phone)", what:"The external payment page has no business name or photo, so Carlos almost closed it.", quote:"Is this really from Rosa?", fix:"Show the business name, logo and invoice number on the payment page; rename 'Remit payment' to 'Pay now'.", shot:""},
+    {persona:"daniel", task:2, priority:"polish", status:"regressed", title:"Phone field rejects spaces", screen:"/clients", what:"Pasted numbers with spaces show an error.", quote:"It's the same number, why is it red?", fix:"Accept spaces and dashes, clean them on save.", shot:""}
   ],
   phases: [
     {name:"Phase 1 · Unblock", when:"This week", color:"#e0115f", items:["Send button in the sticky bar","Saved-as-draft toast"], done:0},
@@ -235,6 +254,11 @@ const REPORT = {
   ],
   worked: ["The Unpaid filter on the home screen: all three found it at once.","Logo upload preview."],
   decisions: ["Should invoices be sent automatically on save for people who never use drafts?"],
+  /* history: one entry per test run, oldest first; the last one is this run. Keep previous entries on every update. */
+  history: [
+    {date:"2026-01-05", build:"1.3.0", ok:4, help:3, fail:3, blockers:4},
+    {date:"2026-01-12", build:"1.4.2", ok:6, help:3, fail:1, blockers:2}
+  ],
   observedVsInferred: "Observed: everything in the matrix and findings. Inferred: that Rosa's case applies to most phone users."
 };
 /* ======= END OF DATA ======= */
@@ -267,11 +291,18 @@ const tabs=$("#ptabs");
 const renderTabs=()=>{tabs.innerHTML=[["all",U.everyone],...R.personas.map(p=>[p.id,p.name])].map(([id,n])=>`<button data-id="${esc(id)}" aria-pressed="${who===id}">${esc(n)}</button>`).join("")};
 const renderFinds=()=>{const list=R.findings.filter(f=>who==="all"||f.persona===who);
  $("#finds").innerHTML=list.map(f=>{const p=P[f.persona]||{name:f.persona};return `<article class="card find"><div>
-  <span class="tag ${esc(f.priority)}">${esc(prio[f.priority]||f.priority)}</span> <small style="color:var(--soft)">${esc(p.name)} · ${esc(R.tasks[f.task]||"")} · ${esc(f.screen)}</small>
+  <span class="tag ${esc(f.priority)}">${esc(prio[f.priority]||f.priority)}</span>${f.status?`<span class="st ${esc(f.status)}">${esc(U["st_"+f.status]||f.status)}</span>`:""} <small style="color:var(--soft)">${esc(p.name)} · ${esc(R.tasks[f.task]||"")} · ${esc(f.screen)}</small>
   <h3>${esc(f.title)}</h3><p style="margin:0">${esc(f.what)}</p>${f.quote?`<p class="quote">"${esc(f.quote)}"</p>`:""}${f.data?`<p class="fix" style="color:var(--soft)"><b style="color:var(--blue)">${esc(U.dataLabel)}</b> ${esc(f.data)}</p>`:""}<p class="fix"><b>${esc(U.fixLabel)}</b> ${esc(f.fix)}</p></div>
-  <figure class="shot" style="margin:0">${f.shot?`<img src="${esc(f.shot)}" alt="${esc(f.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-shot',textContent:'${esc(U.shotMissing)}'}))">`:`<div class="ph-shot">${esc(U.shotHere)}</div>`}<figcaption>${esc(f.screen)}</figcaption></figure></article>`}).join("")||`<p class="sub">${esc(U.noFindings)}</p>`};
+  ${f.shotBefore?`<div class="ba"><figure class="shot" style="margin:0"><img src="${esc(f.shotBefore)}" alt="" loading="lazy"><figcaption><b>${esc(U.before)}</b></figcaption></figure><figure class="shot" style="margin:0">${f.shot?`<img src="${esc(f.shot)}" alt="${esc(f.title)}" loading="lazy">`:`<div class="ph-shot">${esc(U.shotHere)}</div>`}<figcaption><b>${esc(U.after)}</b></figcaption></figure></div>`:`<figure class="shot" style="margin:0">${f.shot?`<img src="${esc(f.shot)}" alt="${esc(f.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-shot',textContent:'${esc(U.shotMissing)}'}))">`:`<div class="ph-shot">${esc(U.shotHere)}</div>`}<figcaption>${esc(f.screen)}</figcaption></figure>`}</article>`}).join("")||`<p class="sub">${esc(U.noFindings)}</p>`};
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;who=b.dataset.id;renderTabs();renderFinds()});
 renderTabs();renderFinds();
+const H=R.history||[];
+if(H.length){$("#runs").innerHTML=H.map((h,i)=>{const t=(h.ok||0)+(h.help||0)+(h.fail||0)||1;const cur=i===H.length-1;
+ return `<div class="run${cur?" cur":""}"><div class="rl">${esc(U.runLabel)} ${i+1}${cur?" · "+esc(U.current):""}<small>${esc(h.date||"")}${h.build?" · "+esc(h.build):""}</small></div>
+ <div class="stackbar" role="img" aria-label="${esc(h.ok)} ${esc(U.ok)}, ${esc(h.help)} ${esc(U.help)}, ${esc(h.fail)} ${esc(U.fail)}"><i style="background:var(--grn)" data-w="${100*(h.ok||0)/t}"></i><i style="background:var(--amb)" data-w="${100*(h.help||0)/t}"></i><i style="background:var(--mag)" data-w="${100*(h.fail||0)/t}"></i></div>
+ <div class="rb">${esc(h.ok)}/${t} · ${esc(U.blockersN.replace("{n}",h.blockers??0))}</div></div>`}).join("");
+ requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll(".stackbar i").forEach(b=>b.style.width=b.dataset.w+"%"),200));
+}else{$("#histband").hidden=true}
 let vw=R.personas[0]?.id;
 const vcols=[["liked",U.liked,"#0f9d6b",'<path d="M7 11v9H4v-9h3Zm2 9h8.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 9h-5l.8-4a1.6 1.6 0 0 0-3-.9L9 10v10Z" fill="currentColor"/>'],
  ["disliked",U.disliked,"#e0115f",'<path d="M17 13V4h3v9h-3Zm-2-9H6.5a2 2 0 0 0-2 1.6l-1.4 7A2 2 0 0 0 5 15h5l-.8 4a1.6 1.6 0 0 0 3 .9L15 14V4Z" fill="currentColor"/>'],

@@ -18,7 +18,8 @@
    - a results matrix: who completed which task (alone / with help / gave up),
    - **in their own words**: what each persona liked, disliked, didn't understand, and their tips from their own trade,
    - findings with screenshots, quotes and real-data notes,
-   - prioritized fixes (Blocker > Confusing > Polish) and a **fix plan in phases**.
+   - prioritized fixes (Blocker > Confusing > Polish) and a **fix plan in phases**,
+   - **progress across runs**: the same report page is updated on every test run, with a bar per run and each finding marked new, still open, fixed (with before/after screenshots) or came back.
 8. **Fixes and retests (optional).** If you allow it, it fixes the clear issues, retests as the same personas and shows before/after. It always asks before deploying.
 
 👉 Open [`skills/persona-test/assets/report-template.html`](skills/persona-test/assets/report-template.html) in your browser to see a sample report.
